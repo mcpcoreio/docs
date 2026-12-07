@@ -119,7 +119,7 @@ Both buttons construct a detailed prompt so the AI has everything needed to diag
 | Type | Cause | What to check |
 |---|---|---|
 | **Tool error** | Your code threw an uncaught exception | Check the stack trace and tool code |
-| **Timeout** | Tool execution exceeded 10 seconds | Identify the slow step with `console.time()` |
+| **Timeout** | Tool execution exceeded 62 seconds, a single database query exceeded 60 seconds, or a single HTTP request exceeded 60 seconds | Identify the slow step with `console.time()` |
 | **Parameter validation error** | The AI passed invalid or missing required parameters | Review parameter definitions |
 | **Authentication error** | Wrong API key, expired token, or missing credentials | Verify secret values |
 | **Sandbox error** | An internal error in the MCPCore execution environment | Contact support if persistent |
@@ -161,9 +161,9 @@ const data = JSON.parse(body);
 
 ---
 
-### Timeout (10s exceeded)
+### Timeout
 
-The tool took longer than 10 seconds to complete.
+The tool took longer than 62 seconds to complete, a single database query took longer than 60 seconds, or a single HTTP request took longer than 60 seconds. A query timeout shows as `Defined query timeout of 60000ms exceeded when running query.`
 
 **Fix:** Identify the slow step using `console.time()` / `console.timeEnd()`. Common causes:
 

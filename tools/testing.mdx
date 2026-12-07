@@ -77,7 +77,7 @@ Common failure patterns:
 | `res.status()` is `401` / `403` | Wrong or expired credentials in secret                               |
 | `JSON.parse()` throws           | Upstream API returned non-JSON (check `res.body()` in a log)         |
 | `db.select()` throws            | Wrong DB host/port/credentials, or table doesn't exist               |
-| Execution timeout               | Tool taking > 10s, inspect what step is slow with `console.time()` |
+| Execution timeout               | Tool taking > 62s, one query > 60s or one HTTP request > 60s, inspect what step is slow with `console.time()` |
 
 ---
 

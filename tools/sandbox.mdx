@@ -12,14 +12,45 @@ Your tool code runs in an isolated V8 runtime with a 64 MB memory limit. There i
 | `sdk` | Built-in helpers: HTTP client, database client, Lodash |
 | `params` | The input parameters the AI passed at call time |
 | `env` | Your encrypted server secrets, accessible by name |
-| `headers` | Headers of the incoming MCP request. `Cookie` and `X-Api-Key` are removed, along with proxy and client IP headers. `Authorization` is passed through, so tool code can read it |
+| `headers` | Headers of the incoming MCP request. Some headers are removed for security, see [Request headers](#request-headers) |
 | `console` | Log output shown in the Run panel during test runs |
+
+### Request headers
+
+`headers` contains the headers the MCP client sent with the request. Some of them are removed before your code runs, for security. They carry credentials or client network details that your tool code does not need.
+
+| Header | When it is removed |
+|---|---|
+| `Cookie` | Always |
+| `X-Api-Key` | Always |
+| `Authorization` | On servers secured with an API key. On OAuth servers it is passed through, so your code can call your own API with the user's token |
+| `User-Agent`, `Connection` | Always |
+| `X-Forwarded-For`, `CF-Connecting-IP`, `CF-IPCountry`, `CF-Ray`, `CF-Visitor`, `CF-Warp-Tag-Id`, `CDN-Loop` | Always |
+
+This only affects the incoming request. Requests your code sends with `sdk.http()` can use any header except `Cookie`, `Host`, `X-Forwarded-For` and `X-Real-IP`, so you can send an API key you stored in `env`.
+
+### Run limits
+
+Each tool run has the following limits:
+
+| Limit | Value |
+|---|---|
+| Total run time | 62 seconds |
+| One database query | 60 seconds |
+| One HTTP request | 60 seconds, 10 MB response |
+| Database connections (`sdk.db()` calls) | 5 per run |
+| Database queries | 1,000 per run |
+| HTTP requests | 100 per run |
+| HTTP requests running at the same time | 10 |
+| Total HTTP response size | 50 MB per run |
+
+When a limit is reached, the call throws an error that your code can catch.
 
 ---
 
 ## `sdk.http()`: HTTP requests
 
-Make outbound HTTP requests to any external API or service. Each HTTP request has a 10-second timeout and a 10 MB response size limit, with a maximum of 5 redirects.
+Make outbound HTTP requests to any external API or service. Each HTTP request has a 60-second timeout and a 10 MB response size limit, with a maximum of 5 redirects.
 
 ```javascript
 const res = await sdk.http({
