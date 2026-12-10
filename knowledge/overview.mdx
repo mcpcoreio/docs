@@ -1,0 +1,66 @@
+---
+title: "Knowledge Base"
+description: "Upload your documents and let AI assistants search them through your MCP server, without ever exposing the files."
+---
+
+## How it works
+
+Upload `.txt`, `.md`, `.pdf` or `.docx` files in your server's **Knowledge** tab. MCPCore reads the text, splits it into short sections and indexes them for search. Your server then gets a built-in **search_knowledge** tool that AI assistants can call.
+
+The search combines keyword matching with meaning-based search, so a question like "how do I support adrenal health" also finds sections that use different words.
+
+The original files are never sent to anyone. Search results contain short excerpts only (up to 1,500 characters each, 8,000 characters per call), together with the file name and section heading.
+
+---
+
+## Uploading files
+
+Drag files onto the upload area or click to choose them. Each file goes through these steps:
+
+| Status | Meaning |
+|---|---|
+| **Uploading** | The file is being sent. You see the progress. |
+| **Queued** | Waiting for indexing. |
+| **Indexing** | Text is being read and indexed. |
+| **Ready** | The content is searchable. |
+| **Failed** | The reason is shown next to the file. Fix the file and click **Try again**, or delete it. |
+
+Files can be up to 50 MB each. Scanned PDFs that contain only images have no text to index; convert them to text first.
+
+---
+
+## The search tool
+
+The **search_knowledge** tool appears in your server's tool list as soon as one file is ready. It is not editable code; you manage it from the card in the Knowledge tab:
+
+- Turn it on or off
+- Change its name and the description AI assistants read to decide when to use it
+- Choose how many excerpts a search returns (1 to 8)
+- Try a search before your users do
+
+To combine search with your own logic, call it from a custom tool with [`sdk.knowledge.search()`](/knowledge/sdk).
+
+---
+
+## Protecting your content
+
+- Files are stored privately and are never served for download.
+- Each server can only search its own knowledge base. This is enforced by the database itself, not only by MCPCore's code.
+- With [Members mode](/servers/security/members), each member has request limits and is flagged when they read an unusual share of your content.
+
+No system can fully prevent someone from copying text an assistant shows them. These measures make bulk copying slow and visible.
+
+---
+
+## Plan limits
+
+Two limits apply to your account across all servers:
+
+| Plan | File storage | Searchable content |
+|---|---|---|
+| Free | 1 GB | 5 MB (~2,500 pages) |
+| Basic | 5 GB | 50 MB (~25,000 pages) |
+| Pro | 15 GB | 200 MB (~100,000 pages) |
+| Enterprise | 30 GB | 500 MB (~250,000 pages) |
+
+**File storage** counts the files you upload. **Searchable content** counts the text extracted from them. A PDF with many images can be large in storage but small in text.

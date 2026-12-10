@@ -1,0 +1,96 @@
+---
+title: "Members Mode"
+description: "Give named people access to your server. They sign in with a one-time email code and use the server from their own ChatGPT or Claude account."
+---
+
+## How it works
+
+In **Members** mode, MCPCore is the sign-in system for your server. You decide who has access by adding their email address. Each member connects the server to their own AI assistant (ChatGPT, Claude, Cursor and others) and signs in with a 6-digit code sent to their email. There are no passwords and you do not need Auth0, Okta or any other provider.
+
+Members use their own AI account, so the AI usage is billed to them, not to you. Your plan's tool call limits still apply to the calls they make.
+
+```
+Member's AI app ──connects──▶ https://{your-subdomain}.mcpcore.io/mcp
+       │                      401 + sign-in pointer
+       ▼
+MCPCore sign-in page (your logo) ── email ── 6-digit code
+       │
+       ▼
+Member approves access ──▶ AI app gets a short-lived token ──▶ tools run
+```
+
+---
+
+## When to use it
+
+- **Paid content and courses**: give paying customers access and remove it when they cancel
+- **Client portals**: each client signs in with their own email
+- **Small teams**: no identity provider to set up
+
+If your company already has Okta, Azure AD or Auth0, use [OAuth 2.0 mode](/servers/security/oauth2) instead.
+
+---
+
+## Set it up
+
+<Steps>
+  <Step title="Choose Members as the security mode">
+    Open your server's **Settings**, choose **Members** under **Security mode** and save.
+  </Step>
+  <Step title="Add members">
+    Open the **Members** tab. Add people one by one, or click **Import** and upload an Excel or CSV file. Download the template from the import window to see the expected columns: `email`, `name` (optional) and `expires_at` (optional, `YYYY-MM-DD`).
+  </Step>
+  <Step title="Share the connector URL">
+    Copy the connector URL from the top of the Members tab and send it to your members. They add it as a custom connector in ChatGPT or Claude and sign in with their email.
+  </Step>
+</Steps>
+
+---
+
+## Managing access
+
+| Action | Effect |
+|---|---|
+| **Block** | Access stops on the member's next request. Their sign-in sessions are revoked. |
+| **Set an expiry date** | Access stops automatically when the date passes. Leave it empty for no end date. |
+| **Remove** | The member is deleted and must be added again to get access. |
+
+Blocking and expiry are checked on every request, not only when the member signs in.
+
+### Usage limits per member
+
+In the Members tab you can set how many requests each member can make per hour and per day. The defaults are 60 per hour and 300 per day.
+
+### Unusual activity
+
+If your server has a [knowledge base](/knowledge/overview), MCPCore watches how much of it each member reads. When a member reaches the threshold you set (30% of your content within 24 hours by default), they are flagged and you get an email. Turn on **Block automatically** to block them at the same time.
+
+---
+
+## Sign-in security
+
+- One-time codes are 6 digits, expire after 10 minutes and allow 5 attempts.
+- The sign-in page never reveals whether an email is a member.
+- Members see which app is asking for access (for example **chatgpt.com**) before they approve. Known apps are marked as verified.
+- Access tokens are signed with ES256, last 15 minutes and are bound to your server. A token for one server is rejected by every other server.
+- Refresh tokens rotate on every use. If an old refresh token is used again, all sessions from that sign-in are revoked.
+- The member's token is never passed to your tool code. Your code receives `member.id` and `member.email` instead, see [Tool Runtime](/tools/sandbox#member-the-signed-in-member).
+
+---
+
+## Branding
+
+The sign-in page and the code email show your server's logo and name, with **Powered by MCPCore** at the bottom. Upload a logo from your server's settings. The top plan can remove the MCPCore line (white-label).
+
+---
+
+## Plan limits
+
+| Plan | Members per server |
+|---|---|
+| Free | 25 |
+| Basic | 250 |
+| Pro | 2,500 |
+| Enterprise | Unlimited |
+
+If you move to a plan with a lower limit and a server has more members than allowed, that server's members are paused. Remove members until you are within the limit, then reactivate the ones you want to keep.

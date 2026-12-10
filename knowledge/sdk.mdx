@@ -1,0 +1,43 @@
+---
+title: "Search from Your Code"
+description: "Use sdk.knowledge.search() to search your server's knowledge base from a custom tool."
+---
+
+## `sdk.knowledge.search()`
+
+Custom tools can search the server's own [knowledge base](/knowledge/overview). This is useful when you want to combine the results with other data, filter them or format them differently.
+
+```javascript
+const results = await sdk.knowledge.search({
+  query: params.question,
+  limit: 5
+});
+
+return results.map((result) => `${result.source}: ${result.excerpt}`).join("\n\n");
+```
+
+### Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| `query` | string | What to search for, 2 to 500 characters |
+| `limit` | number | Number of excerpts, 1 to 8. Default 5 |
+
+### Result
+
+An array of objects:
+
+| Field | Description |
+|---|---|
+| `source` | File name the excerpt comes from |
+| `section` | Section heading, or `null` |
+| `excerpt` | The matching text, up to 1,500 characters |
+
+---
+
+## Limits
+
+- A single tool run can call `sdk.knowledge.search()` at most **5 times**. The sixth call throws an error.
+- One call returns at most 8,000 characters in total.
+- Your code can only search the knowledge base of the server it belongs to. There is no way to pass another server's ID.
+- On [Members](/servers/security/members) servers, searches count toward the member's usage limits and content tracking.

@@ -1,160 +1,168 @@
 {
-  "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "MCPCore",
-  "colors": {
-    "primary": "#4d6600",
-    "light": "#d2fa00",
-    "dark": "#c8ee00"
-  },
-  "css": "/custom.css",
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg",
-    "href": "https://mcpcore.io"
-  },
-  "favicon": "/favicon.svg",
-  "navbar": {
-    "links": [],
-    "primary": {
-      "type": "button",
-      "label": "Get started free",
-      "href": "https://app.mcpcore.io/register"
-    }
-  },
-  "navigation": {
-    "tabs": [
-      {
-        "tab": "Documentation",
-        "groups": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "index",
-              "quickstart"
-            ]
-          },
-          {
-            "group": "MCP Servers",
-            "pages": [
-              "servers/create",
-              "servers/settings",
-              "servers/security-overview",
-              {
-                "group": "Security Modes",
-                "pages": [
-                  "servers/security/public",
-                  "servers/security/unlisted",
-                  "servers/security/api-key",
-                  "servers/security/oauth2",
-                  "servers/security/oauth-example",
-                  "servers/security/bearer-token"
-                ]
-              },
-              {
-                "group": "Enterprise SSO",
-                "pages": [
-                  "servers/security/sso/auth0",
-                  "servers/security/sso/okta",
-                  "servers/security/sso/keycloak",
-                  "servers/security/sso/azure-entra"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Tools",
-            "pages": [
-              "tools/create",
-              "tools/editor",
-              "tools/import-openapi",
-              {
-                "group": "Workflow Builder",
-                "pages": [
-                  "tools/workflows/overview",
-                  "tools/workflows/generate-with-ai",
-                  "tools/workflows/nodes",
-                  "tools/workflows/expressions",
-                  "tools/workflows/testing",
-                  "tools/workflows/templates"
-                ]
-              },
-              "tools/versions",
-              "tools/playground",
-              "tools/sandbox",
-              "tools/parameters",
-              "tools/secrets",
-              "tools/testing",
-              "tools/examples"
-            ]
-          },
-          {
-            "group": "Observability",
-            "pages": [
-              "observability/traffic-logs",
-              "observability/error-logs",
-              "observability/analytics"
-            ]
-          },
-          {
-            "group": "Connect AI Clients",
-            "pages": [
-              "connect/overview",
-              "connect/chatgpt",
-              "connect/codex",
-              "connect/claude-desktop",
-              "connect/claude-code",
-              "connect/cursor",
-              "connect/vscode",
-              "connect/gemini-cli",
-              "connect/windsurf",
-              "connect/cline"
-            ]
-          }
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Dashboard",
-          "href": "https://app.mcpcore.io",
-          "icon": "gauge"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mcpcore.io/blog",
-          "icon": "newspaper"
+    "$schema": "https://mintlify.com/docs.json",
+    "theme": "mint",
+    "name": "MCPCore",
+    "colors": {
+        "primary": "#4d6600",
+        "light": "#d2fa00",
+        "dark": "#c8ee00"
+    },
+    "css": "/custom.css",
+    "logo": {
+        "light": "/logo/light.svg",
+        "dark": "/logo/dark.svg",
+        "href": "https://mcpcore.io"
+    },
+    "favicon": "/favicon.svg",
+    "navbar": {
+        "links": [],
+        "primary": {
+            "type": "button",
+            "label": "Get started free",
+            "href": "https://app.mcpcore.io/register"
         }
-      ]
+    },
+    "navigation": {
+        "tabs": [
+            {
+                "tab": "Documentation",
+                "groups": [
+                    {
+                        "group": "Getting Started",
+                        "pages": [
+                            "index",
+                            "quickstart"
+                        ]
+                    },
+                    {
+                        "group": "MCP Servers",
+                        "pages": [
+                            "servers/create",
+                            "servers/settings",
+                            "servers/security-overview",
+                            {
+                                "group": "Security Modes",
+                                "pages": [
+                                    "servers/security/public",
+                                    "servers/security/unlisted",
+                                    "servers/security/api-key",
+                                    "servers/security/members",
+                                    "servers/security/oauth2",
+                                    "servers/security/oauth-example",
+                                    "servers/security/bearer-token"
+                                ]
+                            },
+                            {
+                                "group": "Enterprise SSO",
+                                "pages": [
+                                    "servers/security/sso/auth0",
+                                    "servers/security/sso/okta",
+                                    "servers/security/sso/keycloak",
+                                    "servers/security/sso/azure-entra"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "group": "Knowledge Base",
+                        "pages": [
+                            "knowledge/overview",
+                            "knowledge/sdk"
+                        ]
+                    },
+                    {
+                        "group": "Tools",
+                        "pages": [
+                            "tools/create",
+                            "tools/editor",
+                            "tools/import-openapi",
+                            {
+                                "group": "Workflow Builder",
+                                "pages": [
+                                    "tools/workflows/overview",
+                                    "tools/workflows/generate-with-ai",
+                                    "tools/workflows/nodes",
+                                    "tools/workflows/expressions",
+                                    "tools/workflows/testing",
+                                    "tools/workflows/templates"
+                                ]
+                            },
+                            "tools/versions",
+                            "tools/playground",
+                            "tools/sandbox",
+                            "tools/parameters",
+                            "tools/secrets",
+                            "tools/testing",
+                            "tools/examples"
+                        ]
+                    },
+                    {
+                        "group": "Observability",
+                        "pages": [
+                            "observability/traffic-logs",
+                            "observability/error-logs",
+                            "observability/analytics"
+                        ]
+                    },
+                    {
+                        "group": "Connect AI Clients",
+                        "pages": [
+                            "connect/overview",
+                            "connect/chatgpt",
+                            "connect/codex",
+                            "connect/claude-desktop",
+                            "connect/claude-code",
+                            "connect/cursor",
+                            "connect/vscode",
+                            "connect/gemini-cli",
+                            "connect/windsurf",
+                            "connect/cline"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "global": {
+            "anchors": [
+                {
+                    "anchor": "Dashboard",
+                    "href": "https://app.mcpcore.io",
+                    "icon": "gauge"
+                },
+                {
+                    "anchor": "Blog",
+                    "href": "https://mcpcore.io/blog",
+                    "icon": "newspaper"
+                }
+            ]
+        }
+    },
+    "contextual": {
+        "options": [
+            "copy",
+            "view",
+            "claude",
+            "cursor"
+        ]
+    },
+    "footer": {
+        "socials": {
+            "x": "https://x.com/mcpcore",
+            "linkedin": "https://linkedin.com/company/mcpcore",
+            "instagram": "https://instagram.com/mcpcore"
+        }
+    },
+    "background": {
+        "decoration": "grid",
+        "color": {
+            "light": "#FFFFFF",
+            "dark": "#000000"
+        }
+    },
+    "fonts": {
+        "family": "Inter"
+    },
+    "appearance": {
+        "default": "system"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "claude",
-      "cursor"
-    ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mcpcore",
-      "linkedin": "https://linkedin.com/company/mcpcore",
-      "instagram": "https://instagram.com/mcpcore"
-    }
-  },
-  "background": {
-    "decoration": "grid",
-    "color": {
-      "light": "#FFFFFF",
-      "dark": "#000000"
-    }
-  },
-  "fonts": {
-    "family": "Inter"
-  },
-  "appearance": {
-    "default": "system"
-  }
 }

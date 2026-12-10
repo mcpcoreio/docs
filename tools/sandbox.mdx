@@ -9,11 +9,12 @@ Your tool code runs in an isolated V8 runtime with a 64 MB memory limit. There i
 
 | Global | What it is |
 |---|---|
-| `sdk` | Built-in helpers: HTTP client, database client, Lodash |
+| `sdk` | Built-in helpers: HTTP client, database client, knowledge search, Lodash |
 | `params` | The input parameters the AI passed at call time |
 | `env` | Your encrypted server secrets, accessible by name |
 | `headers` | Headers of the incoming MCP request. Some headers are removed for security, see [Request headers](#request-headers) |
 | `console` | Log output shown in the Run panel during test runs |
+| `member` | On [Members](/servers/security/members) servers, the signed-in member (`id`, `email`). `null` on other servers |
 
 ### Request headers
 
@@ -23,7 +24,7 @@ Your tool code runs in an isolated V8 runtime with a 64 MB memory limit. There i
 |---|---|
 | `Cookie` | Always |
 | `X-Api-Key` | Always |
-| `Authorization` | On servers secured with an API key. On OAuth servers it is passed through, so your code can call your own API with the user's token |
+| `Authorization` | On servers secured with an API key or Members mode. On OAuth servers it is passed through, so your code can call your own API with the user's token |
 | `User-Agent`, `Connection` | Always |
 | `X-Forwarded-For`, `CF-Connecting-IP`, `CF-IPCountry`, `CF-Ray`, `CF-Visitor`, `CF-Warp-Tag-Id`, `CDN-Loop` | Always |
 
@@ -43,6 +44,7 @@ Each tool run has the following limits:
 | HTTP requests | 100 per run |
 | HTTP requests running at the same time | 10 |
 | Total HTTP response size | 50 MB per run |
+| Knowledge searches (`sdk.knowledge.search()` calls) | 5 per run |
 
 When a limit is reached, the call throws an error that your code can catch.
 
@@ -228,6 +230,30 @@ return JSON.parse(res.body());
 ```
 
 The total run time of the tool still counts toward the execution timeout. Workflow tools use the same function for their [retries](/tools/workflows/nodes#retries).
+
+---
+
+## `sdk.knowledge.search()`: Search your knowledge base
+
+Searches the server's own [knowledge base](/knowledge/overview) and returns short excerpts. See [Search from Your Code](/knowledge/sdk) for parameters and limits.
+
+```javascript
+const results = await sdk.knowledge.search({query: params.question, limit: 3});
+```
+
+---
+
+## `member`: The signed-in member
+
+On servers in [Members mode](/servers/security/members), `member` holds the person who is using the tool. Use it to personalize results or to look up their data in your own systems.
+
+```javascript
+if (member) {
+  console.log(`Request from ${member.email}`);
+}
+```
+
+On other servers `member` is `null`.
 
 ---
 
