@@ -135,6 +135,10 @@ Click any log row to open the full detail modal. The detail view is split into t
   MCPCore doesn't add secret values (`env.*`) to MCP messages. A value your tool returns or includes in an error **will** reach the AI client. In Traffic Logs, exact values of 6 characters or more appear as `[REDACTED]`; shorter values and values your code has encoded or changed aren't masked. Return only what the AI needs.
 </Note>
 
+### Hide what AI apps send to tools
+
+If the text AI apps send to your tools can contain your users' private questions, turn on **Hide what AI apps send to tools in logs** in the server's Security step. New logs then show `[HIDDEN]` in place of each tool input value. The input names, tool name, response, time, IP address, country and status are still logged, so you can still trace errors and abuse. The change applies within a minute. Logs written before you turned it on stay as they are.
+
 ---
 
 ## Pagination
