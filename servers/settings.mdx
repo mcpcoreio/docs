@@ -84,18 +84,29 @@ See [Security Overview](/servers/security-overview) for a full description of ea
 
 ## Delete a server
 
-Deleting a server is permanent and removes:
+Click **Delete Server** in the top-right corner of the server detail page. To confirm, type the server name; the delete button stays disabled until it matches.
 
-- The server and its subdomain endpoint
-- All tools on the server
-- All secrets stored on the server
-- All traffic and error logs associated with the server
+Deleting a server permanently removes everything on it:
+
+- The server's name, description, instructions, logos and endpoint
+- All tools, prompts and resources, including their version history
+- All knowledge base files and their search index
+- All members, their sign-in sessions and their activity history
+- All secrets and API keys
+- The custom domain, if you set one
+- All request, traffic and error logs
+
+The only thing we keep is a record that the server existed and was deleted, along with its usage and cost totals for billing. None of your content stays with it.
+
+Uploaded files and images are removed from storage within a few minutes of deleting the server.
 
 <Warning>
-  This action cannot be undone. Connected AI clients will immediately lose access to the server's tools. The subdomain is released and may become available to others.
+  This cannot be undone, and we cannot restore a deleted server or its files. Connected AI clients stop working within a minute. The subdomain is released and may become available to others.
 </Warning>
 
-To confirm, you'll be asked to type the server name before the delete button becomes active.
+<Tip>
+  If you might need the server again, deactivate it instead. Everything stays in place and you can turn it back on at any time.
+</Tip>
 
 ---
 

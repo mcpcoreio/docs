@@ -11,12 +11,12 @@ Members use their own AI account, so the AI usage is billed to them, not to you.
 
 ```
 Member's AI app ──connects──▶ https://{your-subdomain}.mcpcore.io/mcp
-       │                      401 + sign-in pointer
+       │
        ▼
 MCPCore sign-in page (your logo) ── email ── 6-digit code
        │
        ▼
-Member approves access ──▶ AI app gets a short-lived token ──▶ tools run
+Member approves access ──▶ AI app is connected ──▶ tools run
 ```
 
 ---
@@ -72,11 +72,12 @@ Small knowledge bases need a higher share before anyone is flagged, so a few ord
 ## Sign-in security
 
 - One-time codes are 6 digits, expire after 10 minutes and allow 5 attempts.
-- The sign-in page never reveals whether an email is a member.
+- The sign-in page never reveals whether an email is a member. The answer goes to the inbox instead: an address you have not added gets a short email saying it has no access yet, at most once an hour.
+- Members whose access has expired, been blocked or been paused by your plan's member limit still receive a code. After entering it they see why they cannot continue, so they know to contact you.
 - Members see which app is asking for access (for example **chatgpt.com**) before they approve. Known apps are marked as verified.
-- Access tokens are signed with ES256, last 15 minutes and are bound to your server. A token for one server is rejected by every other server.
-- Refresh tokens rotate on every use. If an old refresh token is used again, all sessions from that sign-in are revoked.
-- The member's token is never passed to your tool code. Your code receives `member.id` and `member.email` instead, see [Tool Runtime](/tools/sandbox#member-the-signed-in-member).
+- A sign-in only works for your server. It cannot be used to reach any other server on MCPCore.
+- Sessions renew themselves in the background, so members do not have to sign in again for each conversation. If a session looks stolen, MCPCore ends it and the member signs in again.
+- Your tool code never sees the member's sign-in. It receives `member.id` and `member.email` instead, see [Tool Runtime](/tools/sandbox#member-the-signed-in-member).
 
 ---
 
@@ -88,11 +89,13 @@ The sign-in page and the code email show your server's logo and name, with **Pow
 
 ## Plan limits
 
-| Plan | Members per server |
+| Plan | Members with access per server |
 |---|---|
 | Free | 25 |
 | Basic | 250 |
 | Pro | 2,500 |
 | Enterprise | Unlimited |
 
-If you move to a plan with a lower limit and a server has more members than allowed, that server's members are paused. Remove members until you are within the limit, then reactivate the ones you want to keep.
+Only members who can currently sign in count toward the limit. Blocked members and members whose access has expired do not count, so you can keep them on the list without paying for them.
+
+If you move to a plan with a lower limit and a server has more members with access than allowed, that server's members are paused. Reactivate the ones you want to keep, up to your new plan's limit.
