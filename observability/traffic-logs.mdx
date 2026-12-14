@@ -137,7 +137,13 @@ Click any log row to open the full detail modal. The detail view is split into t
 
 ### Hide what AI apps send to tools
 
-If the text AI apps send to your tools can contain your users' private questions, turn on **Hide what AI apps send to tools in logs** in the server's Security step. New logs then show `[HIDDEN]` in place of each tool input value. The input names, tool name, response, time, IP address, country and status are still logged, so you can still trace errors and abuse. The change applies within a minute. Logs written before you turned it on stay as they are.
+If the text AI apps send to your tools can contain your users' private questions, turn on **Hide what AI apps send to tools in logs** in the server's Security step. New logs then show `[HIDDEN]` in place of each tool input value. The input names, tool name, time, IP address, country and status are still logged, so you can still trace errors and abuse. The change applies within a minute. Logs written before you turned it on stay as they are.
+
+### Hide what tools return
+
+Turn on **Hide what tools return in logs** in the same step if the content your server sends back is private, such as excerpts from your knowledge base. New logs then show `[HIDDEN]` in place of that content and of your AI instructions. AI apps still receive the full response.
+
+Both settings also apply to the input and output saved with error logs. The error message itself is kept so you can debug, so avoid putting private data in the errors your tool code returns.
 
 ---
 
@@ -150,6 +156,10 @@ Logs are displayed **10 per page**. Click **Load More** at the bottom to fetch t
 ## Log history
 
 Your plan sets how far back you can view logs: **7 days** on Free, **30 days** on Basic, **90 days** on Pro and **365 days** on Enterprise. Older records aren't deleted when they pass this window, so they become viewable again if you upgrade.
+
+### Delete logs automatically
+
+To remove old logs for good, choose a period under **Delete logs automatically** in the server's Security step: 1, 7, 30 or 90 days. Request and error logs older than that are permanently deleted, usually within an hour, including logs written before you chose it. Deleted logs can't be restored, even if you upgrade. The default is to keep logs.
 
 ---
 
